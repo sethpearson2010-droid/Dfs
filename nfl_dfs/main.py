@@ -218,6 +218,14 @@ def main() -> None:
         "warning when fewer than --num-lineups come out; this makes it a hard failure.",
     )
     parser.add_argument(
+        "--stack-share",
+        type=float,
+        default=None,
+        help="With --stack-first: the fraction (0-1) of lineups built around a planned stack "
+        "(default 0.7). The rest are built freely, so 0.4 gives more non-stacked lineups. 0 disables "
+        "planned stacks.",
+    )
+    parser.add_argument(
         "--include-players",
         default=None,
         help="Comma-separated player names to LOCK into every lineup, even if the model would "
@@ -342,6 +350,7 @@ def main() -> None:
         simulate=args.simulate,
         cores=parse_cores(args.core),
         max_per_game=args.max_per_game,
+        stack_share=args.stack_share,
         player_caps=_parse_caps(args.cap),
         min_lineups=args.min_lineups,
         mark_out=_split_names(args.mark_out),

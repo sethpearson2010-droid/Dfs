@@ -462,6 +462,7 @@ class LineupBuilder:
         cores: list[tuple[list[str], int]] | None = None,
         max_per_game: int | None = None,
         player_caps: dict[str, tuple[str, float]] | None = None,
+        stack_share: float | None = None,
     ) -> list[Lineup]:
         """Builds up to `count` (capped at MAX_LINEUPS) diverse
         lineups at one risk level. Each candidate lineup is built with
@@ -745,7 +746,9 @@ class LineupBuilder:
         # the lineups left over.
         core_plan = self._resolve_cores(players, cores or [], count)
         stack_plan: list[list[PlayerValue]] = (
-            self._build_stack_plan(players, risk_level, max(1, count - len(core_plan)), max_player_salary)
+            self._build_stack_plan(
+                players, risk_level, max(1, count - len(core_plan)), max_player_salary, stack_share
+            )
             if stack_first
             else []
         )
@@ -956,6 +959,7 @@ class LineupBuilder:
         risk_level: float,
         count: int,
         max_player_salary: int | None,
+        stack_share: float | None = None,
     ) -> list[list[PlayerValue]]:
         """One locked stack (QB + 2 teammates + 1 bring-back) per
         stacked lineup. See STACK_FIRST_* constants for the design."""
@@ -1031,8 +1035,11 @@ class LineupBuilder:
         weights = STACK_FIRST_GAME_WEIGHTS[: len(top)]
         weight_sum = sum(weights)
 
+        share = STACK_FIRST_SHARE if stack_share is None else stack_share
+        if share <= 0:
+            return []  # no planned stacks: every lineup is built freely
         n_low = round(LOW_TOTAL_GAME_SHARE * count)
-        total_stacked = max(1, round(STACK_FIRST_SHARE * count) - n_low)
+        total_stacked = max(1, round(share * count) - n_low)
         plan: list[list[PlayerValue]] = []
 
         # Week 7: ranking a game's QBs by ceiling alone put Tyler Huntley

@@ -148,6 +148,7 @@ class DfsPipeline:
         clear_injury: list[str] | None = None,
         player_caps: dict[str, tuple[str, float]] | None = None,
         min_lineups: int | None = None,
+        stack_share: float | None = None,
     ) -> None:
         self._write_run_config(
             output_path,
@@ -392,6 +393,7 @@ class DfsPipeline:
                     cores=cores,
                     max_per_game=max_per_game,
                     player_caps=player_caps,
+                    stack_share=stack_share,
                 )
 
             if simulate:

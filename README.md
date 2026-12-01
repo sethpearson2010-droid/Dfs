@@ -1149,6 +1149,17 @@ python -m nfl_dfs.main ... --num-lineups 150 --cap "Rhamondre Stevenson:15%, Ja'
   (and a GitHub Actions `::warning::` annotation). `--min-lineups N` turns that
   into a failed run.
 
+### Planned-stack share (`--stack-share`)
+
+With `--stack-first`, 70% of lineups (including 10% low-total mini-stacks) are
+built around a planned stack and the rest are built freely. `--stack-share F`
+changes that fraction (0 disables planned stacks). The default stays 0.7:
+backtested over 11 weeks (1-8, 10-12, 150 lineups each), best-lineup score as
+a share of the winner was 80.1% at 0.7, 79.6% at 0.4 and 81.2% at 0.0, which
+is noise, while 0.7 had the best top-10 and average lineups and the most
+lineups at 80%+ of the winner (17 vs 10 and 13). Recent winners without a QB
+stack (Weeks 11 and 12) do not justify cutting stacks.
+
 ### Forcing a player back in (`--include-players`) — a real lock, not just "made eligible"
 
 The flip side of exclusion: a backup who's about to start because the
