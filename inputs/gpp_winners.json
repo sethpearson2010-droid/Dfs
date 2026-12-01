@@ -1,893 +1,974 @@
 [
-  {
-    "season": 2026,
-    "week": 1,
-    "contest": "NFL Sunday Million",
-    "prize_pool": "$2M",
-    "notes": "",
-    "players": [
-      {
-        "name": "B. Young",
-        "team": "CAR",
-        "position": "QB",
-        "salary": 6800,
-        "points": 35.44,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "J. Gibbs",
-        "team": "DET",
-        "position": "RB",
-        "salary": 9100,
-        "points": 34.1,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "D. Swift",
-        "team": "CHI",
-        "position": "RB",
-        "salary": 6600,
-        "points": 34.9,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "J. Coker",
-        "team": "CAR",
-        "position": "WR",
-        "salary": 5400,
-        "points": 32.8,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "A. St. Brown",
-        "team": "DET",
-        "position": "WR",
-        "salary": 8600,
-        "points": 23.7,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "C. Olave",
-        "team": "NO",
-        "position": "WR",
-        "salary": 7400,
-        "points": 26.2,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "D. Kincaid",
-        "team": "BUF",
-        "position": "TE",
-        "salary": 5200,
-        "points": 18.5,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "A. Jeanty",
-        "team": "LV",
-        "position": "RB",
-        "salary": 7000,
-        "points": 32.7,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "LV Raiders",
-        "team": "LV",
-        "position": "D",
-        "salary": 3800,
-        "points": 13,
-        "roster_slot": "D"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 2,
-    "contest": "NFL Sunday Million",
-    "prize_pool": "$2M",
-    "notes": "D. Schultz benefited from N. Collins (HOU) being out; R. Bateman benefited from Z. Flowers (BAL) being out",
-    "players": [
-      {
-        "name": "D. Prescott",
-        "team": "DAL",
-        "position": "QB",
-        "salary": 8000,
-        "points": 29.76,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "C. McCaffrey",
-        "team": "SF",
-        "position": "RB",
-        "salary": 9000,
-        "points": 20.6,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "A. Jones Sr.",
-        "team": "MIN",
-        "position": "RB",
-        "salary": 5900,
-        "points": 13.5,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "C. Lamb",
-        "team": "DAL",
-        "position": "WR",
-        "salary": 8500,
-        "points": 34.3,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "J. Smith-Njigba",
-        "team": "SEA",
-        "position": "WR",
-        "salary": 9000,
-        "points": 41,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "R. Bateman",
-        "team": "BAL",
-        "position": "WR",
-        "salary": 5000,
-        "points": 18.3,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "D. Schultz",
-        "team": "HOU",
-        "position": "TE",
-        "salary": 5200,
-        "points": 23,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "L. Burden III",
-        "team": "CHI",
-        "position": "WR",
-        "salary": 6000,
-        "points": 4.7,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "CAR Panthers",
-        "team": "CAR",
-        "position": "D",
-        "salary": 3300,
-        "points": 26,
-        "roster_slot": "D"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 3,
-    "contest": "NFL Sunday Million",
-    "prize_pool": "$2M",
-    "notes": "DEF (Minnesota) salary confirmed by user against the Week 3 slate; DEF points are an estimate (~10) derived from the box score (1 INT by A. Van Ginkel, 1 sack by K. Van Noy, 1 punt-return TD by M. Price, Vikings allowed 16 points = FanDuel's 14-20-point tier) since the winning-lineup screenshot did not show the DEF row.",
-    "players": [
-      {
-        "name": "G. Smith",
-        "team": "NYJ",
-        "position": "QB",
-        "salary": 6700,
-        "points": 29.04,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "J. Gibbs",
-        "team": "DET",
-        "position": "RB",
-        "salary": 9200,
-        "points": 37.9,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "J. Warren",
-        "team": "PIT",
-        "position": "RB",
-        "salary": 6300,
-        "points": 22.1,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "G. Wilson",
-        "team": "NYJ",
-        "position": "WR",
-        "salary": 7300,
-        "points": 24.7,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "M. Wilson",
-        "team": "ARI",
-        "position": "WR",
-        "salary": 5800,
-        "points": 20.4,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "J. Smith-Njigba",
-        "team": "SEA",
-        "position": "WR",
-        "salary": 9200,
-        "points": 33.36,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "K. Sadiq",
-        "team": "NYJ",
-        "position": "TE",
-        "salary": 4700,
-        "points": 23,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "A. Jones Sr.",
-        "team": "MIN",
-        "position": "RB",
-        "salary": 6200,
-        "points": 11.7,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "MIN Vikings",
-        "team": "MIN",
-        "position": "D",
-        "salary": 4300,
-        "points": 10,
-        "roster_slot": "D"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 4,
-    "contest": "bgmillions",
-    "prize_pool": "$250,000",
-    "notes": "All 9 salaries matched exactly against the Week 4 inputs/salary.csv slate (same slate used elsewhere this session) and sum to exactly $60,000, confirming correct player identification. Box-score points from the lineup-scores screenshot (QB, 2 RB, 3 WR, TE, FLEX, DEF); total matches the displayed 216.48.",
-    "players": [
-      {
-        "name": "C.J. Stroud",
-        "team": "HOU",
-        "position": "QB",
-        "salary": 7000,
-        "points": 26.08,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "A. Jones Sr.",
-        "team": "MIN",
-        "position": "RB",
-        "salary": 6400,
-        "points": 14.8,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "K. Walker III",
-        "team": "KC",
-        "position": "RB",
-        "salary": 8500,
-        "points": 33.4,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "C. Lamb",
-        "team": "DAL",
-        "position": "WR",
-        "salary": 8500,
-        "points": 35.8,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "N. Collins",
-        "team": "HOU",
-        "position": "WR",
-        "salary": 7400,
-        "points": 30.3,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "M. Nabers",
-        "team": "NYG",
-        "position": "WR",
-        "salary": 6800,
-        "points": 23.2,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "T.J. Hockenson",
-        "team": "MIN",
-        "position": "TE",
-        "salary": 4900,
-        "points": 21.4,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "E. Wilson",
-        "team": "SEA",
-        "position": "RB",
-        "salary": 5600,
-        "points": 25.5,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "BAL Ravens",
-        "team": "BAL",
-        "position": "D",
-        "salary": 4900,
-        "points": 6,
-        "roster_slot": "D"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 5,
-    "contest": "unknown (1st place, $2,000 prize, user mark812)",
-    "prize_pool": "unknown",
-    "notes": "From the Week 5 lineup-scores screenshot (QB, 2 RB, 3 WR, TE, FLEX, DEF). Salaries matched against the Week 5 inputs/salary.csv (135023 slate); they sum to $59,800 (the screenshot doesn't show the contest name/entry fee). Point total matches the displayed 247.58.",
-    "players": [
-      {
-        "name": "J. Love",
-        "team": "GB",
-        "position": "QB",
-        "salary": 7400,
-        "points": 28.28,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "J. Warren",
-        "team": "PIT",
-        "position": "RB",
-        "salary": 6700,
-        "points": 36.8,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "A. Jones Sr.",
-        "team": "MIN",
-        "position": "RB",
-        "salary": 6200,
-        "points": 20.2,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "M. Nabers",
-        "team": "NYG",
-        "position": "WR",
-        "salary": 7300,
-        "points": 26.6,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "M. Golden",
-        "team": "GB",
-        "position": "WR",
-        "salary": 6300,
-        "points": 20.3,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "C. Watson",
-        "team": "GB",
-        "position": "WR",
-        "salary": 7000,
-        "points": 32.3,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "I. Likely",
-        "team": "NYG",
-        "position": "TE",
-        "salary": 5300,
-        "points": 26.9,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "J. Gibbs",
-        "team": "DET",
-        "position": "RB",
-        "salary": 10000,
-        "points": 38.2,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "GB Packers",
-        "team": "GB",
-        "position": "D",
-        "salary": 3600,
-        "points": 18.0,
-        "roster_slot": "D"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 6,
-    "contest": "unknown (1st place, $250,000 prize, tbartz76)",
-    "prize_pool": "unknown",
-    "notes": "From the Week 6 lineup-scores screenshot. Salaries matched against inputs/salary.csv (135326 slate); they sum to exactly $60,000. Total 194.62. Low-scoring week for a winner; built from BUF-LV (63 pts), NO-NYG (61), with Walker from a 22-6 KC win.",
-    "players": [
-      {
-        "name": "K. Cousins",
-        "team": "LV",
-        "position": "QB",
-        "salary": 6800,
-        "points": 22.52,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "K. Walker III",
-        "team": "KC",
-        "position": "RB",
-        "salary": 8900,
-        "points": 29.9,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "C. Hubbard",
-        "team": "CAR",
-        "position": "RB",
-        "salary": 6800,
-        "points": 21.6,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "M. Nabers",
-        "team": "NYG",
-        "position": "WR",
-        "salary": 7800,
-        "points": 25.5,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "D. London",
-        "team": "ATL",
-        "position": "WR",
-        "salary": 7600,
-        "points": 10.2,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "G. Bernard",
-        "team": "PIT",
-        "position": "WR",
-        "salary": 5100,
-        "points": 20.2,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "I. Likely",
-        "team": "NYG",
-        "position": "TE",
-        "salary": 5500,
-        "points": 20.9,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "J. Cook III",
-        "team": "BUF",
-        "position": "RB",
-        "salary": 8400,
-        "points": 22.8,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "TEN Titans",
-        "team": "TEN",
-        "position": "DST",
-        "salary": 3100,
-        "points": 21.0,
-        "roster_slot": "DEF"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 7,
-    "contest": "unknown (1st place, $250,000 prize, ny_anchors)",
-    "prize_pool": "unknown",
-    "notes": "From the Week 7 lineup-scores screenshot. Salaries matched against inputs/salary.csv (135562 slate); sum exactly $60,000. Total 205.68. Full CIN-BAL game stack (Burrow, Higgins, Chase + Flowers bring-back), two $5,600 players (Pollard 38, Concepcion 22) from CLE@TEN, the lowest total on the slate (36.5), and TB DST 27.",
-    "players": [
-      {
-        "name": "J. Burrow",
-        "team": "CIN",
-        "position": "QB",
-        "salary": 8300,
-        "points": 28.88,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "C. McCaffrey",
-        "team": "SF",
-        "position": "RB",
-        "salary": 8700,
-        "points": 19.0,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "T. Pollard",
-        "team": "TEN",
-        "position": "RB",
-        "salary": 5600,
-        "points": 38.0,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "Z. Flowers",
-        "team": "BAL",
-        "position": "WR",
-        "salary": 7800,
-        "points": 26.7,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "K. Concepcion Jr.",
-        "team": "CLE",
-        "position": "WR",
-        "salary": 5600,
-        "points": 22.2,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "T. Higgins",
-        "team": "CIN",
-        "position": "WR",
-        "salary": 7000,
-        "points": 26.8,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "T. Higbee",
-        "team": "LAR",
-        "position": "TE",
-        "salary": 4900,
-        "points": 2.4,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "J. Chase",
-        "team": "CIN",
-        "position": "WR",
-        "salary": 8800,
-        "points": 14.7,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "TB Buccaneers",
-        "team": "TB",
-        "position": "DST",
-        "salary": 3300,
-        "points": 27.0,
-        "roster_slot": "DEF"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 7,
-    "contest": "second Week 7 contest (1st place, $1,500 prize, stayeduptolate)",
-    "prize_pool": "unknown",
-    "notes": "From a second Week 7 lineup-scores screenshot. Salaries matched against inputs/salary.csv (135562 slate); they sum to $59,900. Total 228.78. Shares 7 of 9 players with the other Week 7 winner (Burrow, Chase, Higgins, Flowers, Pollard, Concepcion, TB DST): CIN-BAL full game stack plus the CLE@TEN cheap core. Only differences: Braelon Allen (NYJ RB, $6,300, 19.4) and McBride TE (25.1).",
-    "players": [
-      {
-        "name": "J. Burrow",
-        "team": "CIN",
-        "position": "QB",
-        "salary": 8300,
-        "points": 28.88,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "B. Allen",
-        "team": "NYJ",
-        "position": "RB",
-        "salary": 6300,
-        "points": 19.4,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "T. Pollard",
-        "team": "TEN",
-        "position": "RB",
-        "salary": 5600,
-        "points": 38.0,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "J. Chase",
-        "team": "CIN",
-        "position": "WR",
-        "salary": 8800,
-        "points": 14.7,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "T. Higgins",
-        "team": "CIN",
-        "position": "WR",
-        "salary": 7000,
-        "points": 26.8,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "K. Concepcion Jr.",
-        "team": "CLE",
-        "position": "WR",
-        "salary": 5600,
-        "points": 22.2,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "T. McBride",
-        "team": "ARI",
-        "position": "TE",
-        "salary": 7200,
-        "points": 25.1,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "Z. Flowers",
-        "team": "BAL",
-        "position": "WR",
-        "salary": 7800,
-        "points": 26.7,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "TB Buccaneers",
-        "team": "TB",
-        "position": "DST",
-        "salary": 3300,
-        "points": 27.0,
-        "roster_slot": "DEF"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 8,
-    "contest": "unknown (1st place, $200,000 prize, chucky503)",
-    "prize_pool": "unknown",
-    "notes": "From the Week 8 lineup-scores screenshot. Salaries matched against inputs/salary.csv (135859 slate); sum $59,900. Total 247.28. Full CIN stack minus a bring-back (Burrow 45.5, Chase, Higgins) plus Pollard from the same TEN@CIN game (79 pts, posted total 45.5, CIN -13.5), Braelon Allen again (LV@NYJ, 71 pts), Tuten + JAC DST from a 42-7 blowout. Henry (Q, foot) scored 4.5 and the lineup still won.",
-    "players": [
-      {
-        "name": "J. Burrow",
-        "team": "CIN",
-        "position": "QB",
-        "salary": 8300,
-        "points": 45.48,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "B. Allen",
-        "team": "NYJ",
-        "position": "RB",
-        "salary": 6600,
-        "points": 25.3,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "T. Pollard",
-        "team": "TEN",
-        "position": "RB",
-        "salary": 6200,
-        "points": 30.2,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "J. Chase",
-        "team": "CIN",
-        "position": "WR",
-        "salary": 8700,
-        "points": 28.6,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "M. Wilson",
-        "team": "ARI",
-        "position": "WR",
-        "salary": 6200,
-        "points": 25.8,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "T. Higgins",
-        "team": "CIN",
-        "position": "WR",
-        "salary": 7100,
-        "points": 35.5,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "H. Henry",
-        "team": "NE",
-        "position": "TE",
-        "salary": 5200,
-        "points": 4.5,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "B. Tuten",
-        "team": "JAC",
-        "position": "RB",
-        "salary": 6900,
-        "points": 31.9,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "JAC Jaguars",
-        "team": "JAC",
-        "position": "DST",
-        "salary": 4700,
-        "points": 20.0,
-        "roster_slot": "DEF"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 10,
-    "contest": "unknown (1st place, $200,000 prize, jsirvent4)",
-    "prize_pool": "unknown",
-    "notes": "From the Week 10 lineup-scores screenshot; salaries matched against inputs/salary.csv (136490 slate). Total 260.92 (248.92 offense). Four players from DAL@SF, the slate's highest posted total (55.5, finished 86 pts): Prescott 38.4 (5 TD, 51 att) + Pickens 41.0 (3 TD) + Flournoy 16.1 plus McCaffrey 47.3 as the opposing-RB bring-back. Rest from game-script winners: E. Johnson (KC 35-13), Hubbard (27 carries, 2 TD), Smith-Njigba 171 yds, Higbee (LAR 34-6) min-price TE TD, IND DST.",
-    "players": [
-      {
-        "name": "D. Prescott",
-        "team": "DAL",
-        "position": "QB",
-        "salary": 7900,
-        "points": 38.42,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "E. Johnson",
-        "team": "KC",
-        "position": "RB",
-        "salary": 5100,
-        "points": 35.1,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "C. McCaffrey",
-        "team": "SF",
-        "position": "RB",
-        "salary": 9000,
-        "points": 47.3,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "G. Pickens",
-        "team": "DAL",
-        "position": "WR",
-        "salary": 7000,
-        "points": 41.0,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "J. Smith-Njigba",
-        "team": "SEA",
-        "position": "WR",
-        "salary": 9500,
-        "points": 30.1,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "R. Flournoy",
-        "team": "DAL",
-        "position": "WR",
-        "salary": 5500,
-        "points": 16.1,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "T. Higbee",
-        "team": "LAR",
-        "position": "TE",
-        "salary": 4600,
-        "points": 9.2,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "C. Hubbard",
-        "team": "CAR",
-        "position": "RB",
-        "salary": 7200,
-        "points": 31.7,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "IND Colts",
-        "team": "IND",
-        "position": "DST",
-        "salary": 4100,
-        "points": 12.0,
-        "roster_slot": "DEF"
-      }
-    ]
-  },
-  {
-    "season": 2026,
-    "week": 11,
-    "contest": "unknown (1st place, $200,000 prize, breezeproduction)",
-    "prize_pool": "unknown",
-    "notes": "From the Week 11 lineup-scores screenshot. Total 221.2 (211.2 offense). Spread across six games with only two 2-player mini-stacks: Prescott + Pickens (DAL@TEN, 51-30), Emmett Johnson + Kelce (KC 34-7, no QB), Hubbard + CAR DST (CAR 35-33). Coleman (DEN RB $6,500) 3 TD = 35.9 was the swing piece (model: 13.2 proj / 26.6 ceil). DST scored 10 despite allowing 33. Every piece was in our player pool; our best of 150 scored ~174 offense-only (nflverse) vs ~208 for this lineup.",
-    "players": [
-      {
-        "name": "D. Prescott",
-        "team": "DAL",
-        "position": "QB",
-        "salary": 8200,
-        "points": 38.9,
-        "roster_slot": "QB"
-      },
-      {
-        "name": "C. Hubbard",
-        "team": "CAR",
-        "position": "RB",
-        "salary": 7900,
-        "points": 29.0,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "E. Johnson",
-        "team": "KC",
-        "position": "RB",
-        "salary": 6200,
-        "points": 25.3,
-        "roster_slot": "RB"
-      },
-      {
-        "name": "D. Moore",
-        "team": "BUF",
-        "position": "WR",
-        "salary": 6900,
-        "points": 19.1,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "G. Pickens",
-        "team": "DAL",
-        "position": "WR",
-        "salary": 7500,
-        "points": 23.3,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "P. Washington",
-        "team": "JAC",
-        "position": "WR",
-        "salary": 7200,
-        "points": 17.3,
-        "roster_slot": "WR"
-      },
-      {
-        "name": "T. Kelce",
-        "team": "KC",
-        "position": "TE",
-        "salary": 5400,
-        "points": 22.4,
-        "roster_slot": "TE"
-      },
-      {
-        "name": "J. Coleman",
-        "team": "DEN",
-        "position": "RB",
-        "salary": 6500,
-        "points": 35.9,
-        "roster_slot": "FLEX"
-      },
-      {
-        "name": "CAR Panthers",
-        "team": "CAR",
-        "position": "DST",
-        "salary": 3600,
-        "points": 10.0,
-        "roster_slot": "DEF"
-      }
-    ]
-  }
+ {
+  "season": 2026,
+  "week": 1,
+  "contest": "NFL Sunday Million",
+  "prize_pool": "$2M",
+  "notes": "",
+  "players": [
+   {
+    "name": "B. Young",
+    "team": "CAR",
+    "position": "QB",
+    "salary": 6800,
+    "points": 35.44,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "J. Gibbs",
+    "team": "DET",
+    "position": "RB",
+    "salary": 9100,
+    "points": 34.1,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "D. Swift",
+    "team": "CHI",
+    "position": "RB",
+    "salary": 6600,
+    "points": 34.9,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "J. Coker",
+    "team": "CAR",
+    "position": "WR",
+    "salary": 5400,
+    "points": 32.8,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "A. St. Brown",
+    "team": "DET",
+    "position": "WR",
+    "salary": 8600,
+    "points": 23.7,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "C. Olave",
+    "team": "NO",
+    "position": "WR",
+    "salary": 7400,
+    "points": 26.2,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "D. Kincaid",
+    "team": "BUF",
+    "position": "TE",
+    "salary": 5200,
+    "points": 18.5,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "A. Jeanty",
+    "team": "LV",
+    "position": "RB",
+    "salary": 7000,
+    "points": 32.7,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "LV Raiders",
+    "team": "LV",
+    "position": "D",
+    "salary": 3800,
+    "points": 13,
+    "roster_slot": "D"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 2,
+  "contest": "NFL Sunday Million",
+  "prize_pool": "$2M",
+  "notes": "D. Schultz benefited from N. Collins (HOU) being out; R. Bateman benefited from Z. Flowers (BAL) being out",
+  "players": [
+   {
+    "name": "D. Prescott",
+    "team": "DAL",
+    "position": "QB",
+    "salary": 8000,
+    "points": 29.76,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "C. McCaffrey",
+    "team": "SF",
+    "position": "RB",
+    "salary": 9000,
+    "points": 20.6,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "A. Jones Sr.",
+    "team": "MIN",
+    "position": "RB",
+    "salary": 5900,
+    "points": 13.5,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "C. Lamb",
+    "team": "DAL",
+    "position": "WR",
+    "salary": 8500,
+    "points": 34.3,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "J. Smith-Njigba",
+    "team": "SEA",
+    "position": "WR",
+    "salary": 9000,
+    "points": 41,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "R. Bateman",
+    "team": "BAL",
+    "position": "WR",
+    "salary": 5000,
+    "points": 18.3,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "D. Schultz",
+    "team": "HOU",
+    "position": "TE",
+    "salary": 5200,
+    "points": 23,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "L. Burden III",
+    "team": "CHI",
+    "position": "WR",
+    "salary": 6000,
+    "points": 4.7,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "CAR Panthers",
+    "team": "CAR",
+    "position": "D",
+    "salary": 3300,
+    "points": 26,
+    "roster_slot": "D"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 3,
+  "contest": "NFL Sunday Million",
+  "prize_pool": "$2M",
+  "notes": "DEF (Minnesota) salary confirmed by user against the Week 3 slate; DEF points are an estimate (~10) derived from the box score (1 INT by A. Van Ginkel, 1 sack by K. Van Noy, 1 punt-return TD by M. Price, Vikings allowed 16 points = FanDuel's 14-20-point tier) since the winning-lineup screenshot did not show the DEF row.",
+  "players": [
+   {
+    "name": "G. Smith",
+    "team": "NYJ",
+    "position": "QB",
+    "salary": 6700,
+    "points": 29.04,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "J. Gibbs",
+    "team": "DET",
+    "position": "RB",
+    "salary": 9200,
+    "points": 37.9,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "J. Warren",
+    "team": "PIT",
+    "position": "RB",
+    "salary": 6300,
+    "points": 22.1,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "G. Wilson",
+    "team": "NYJ",
+    "position": "WR",
+    "salary": 7300,
+    "points": 24.7,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "M. Wilson",
+    "team": "ARI",
+    "position": "WR",
+    "salary": 5800,
+    "points": 20.4,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "J. Smith-Njigba",
+    "team": "SEA",
+    "position": "WR",
+    "salary": 9200,
+    "points": 33.36,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "K. Sadiq",
+    "team": "NYJ",
+    "position": "TE",
+    "salary": 4700,
+    "points": 23,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "A. Jones Sr.",
+    "team": "MIN",
+    "position": "RB",
+    "salary": 6200,
+    "points": 11.7,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "MIN Vikings",
+    "team": "MIN",
+    "position": "D",
+    "salary": 4300,
+    "points": 10,
+    "roster_slot": "D"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 4,
+  "contest": "bgmillions",
+  "prize_pool": "$250,000",
+  "notes": "All 9 salaries matched exactly against the Week 4 inputs/salary.csv slate (same slate used elsewhere this session) and sum to exactly $60,000, confirming correct player identification. Box-score points from the lineup-scores screenshot (QB, 2 RB, 3 WR, TE, FLEX, DEF); total matches the displayed 216.48.",
+  "players": [
+   {
+    "name": "C.J. Stroud",
+    "team": "HOU",
+    "position": "QB",
+    "salary": 7000,
+    "points": 26.08,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "A. Jones Sr.",
+    "team": "MIN",
+    "position": "RB",
+    "salary": 6400,
+    "points": 14.8,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "K. Walker III",
+    "team": "KC",
+    "position": "RB",
+    "salary": 8500,
+    "points": 33.4,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "C. Lamb",
+    "team": "DAL",
+    "position": "WR",
+    "salary": 8500,
+    "points": 35.8,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "N. Collins",
+    "team": "HOU",
+    "position": "WR",
+    "salary": 7400,
+    "points": 30.3,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "M. Nabers",
+    "team": "NYG",
+    "position": "WR",
+    "salary": 6800,
+    "points": 23.2,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T.J. Hockenson",
+    "team": "MIN",
+    "position": "TE",
+    "salary": 4900,
+    "points": 21.4,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "E. Wilson",
+    "team": "SEA",
+    "position": "RB",
+    "salary": 5600,
+    "points": 25.5,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "BAL Ravens",
+    "team": "BAL",
+    "position": "D",
+    "salary": 4900,
+    "points": 6,
+    "roster_slot": "D"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 5,
+  "contest": "unknown (1st place, $2,000 prize, user mark812)",
+  "prize_pool": "unknown",
+  "notes": "From the Week 5 lineup-scores screenshot (QB, 2 RB, 3 WR, TE, FLEX, DEF). Salaries matched against the Week 5 inputs/salary.csv (135023 slate); they sum to $59,800 (the screenshot doesn't show the contest name/entry fee). Point total matches the displayed 247.58.",
+  "players": [
+   {
+    "name": "J. Love",
+    "team": "GB",
+    "position": "QB",
+    "salary": 7400,
+    "points": 28.28,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "J. Warren",
+    "team": "PIT",
+    "position": "RB",
+    "salary": 6700,
+    "points": 36.8,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "A. Jones Sr.",
+    "team": "MIN",
+    "position": "RB",
+    "salary": 6200,
+    "points": 20.2,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "M. Nabers",
+    "team": "NYG",
+    "position": "WR",
+    "salary": 7300,
+    "points": 26.6,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "M. Golden",
+    "team": "GB",
+    "position": "WR",
+    "salary": 6300,
+    "points": 20.3,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "C. Watson",
+    "team": "GB",
+    "position": "WR",
+    "salary": 7000,
+    "points": 32.3,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "I. Likely",
+    "team": "NYG",
+    "position": "TE",
+    "salary": 5300,
+    "points": 26.9,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "J. Gibbs",
+    "team": "DET",
+    "position": "RB",
+    "salary": 10000,
+    "points": 38.2,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "GB Packers",
+    "team": "GB",
+    "position": "D",
+    "salary": 3600,
+    "points": 18.0,
+    "roster_slot": "D"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 6,
+  "contest": "unknown (1st place, $250,000 prize, tbartz76)",
+  "prize_pool": "unknown",
+  "notes": "From the Week 6 lineup-scores screenshot. Salaries matched against inputs/salary.csv (135326 slate); they sum to exactly $60,000. Total 194.62. Low-scoring week for a winner; built from BUF-LV (63 pts), NO-NYG (61), with Walker from a 22-6 KC win.",
+  "players": [
+   {
+    "name": "K. Cousins",
+    "team": "LV",
+    "position": "QB",
+    "salary": 6800,
+    "points": 22.52,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "K. Walker III",
+    "team": "KC",
+    "position": "RB",
+    "salary": 8900,
+    "points": 29.9,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "C. Hubbard",
+    "team": "CAR",
+    "position": "RB",
+    "salary": 6800,
+    "points": 21.6,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "M. Nabers",
+    "team": "NYG",
+    "position": "WR",
+    "salary": 7800,
+    "points": 25.5,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "D. London",
+    "team": "ATL",
+    "position": "WR",
+    "salary": 7600,
+    "points": 10.2,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "G. Bernard",
+    "team": "PIT",
+    "position": "WR",
+    "salary": 5100,
+    "points": 20.2,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "I. Likely",
+    "team": "NYG",
+    "position": "TE",
+    "salary": 5500,
+    "points": 20.9,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "J. Cook III",
+    "team": "BUF",
+    "position": "RB",
+    "salary": 8400,
+    "points": 22.8,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "TEN Titans",
+    "team": "TEN",
+    "position": "DST",
+    "salary": 3100,
+    "points": 21.0,
+    "roster_slot": "DEF"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 7,
+  "contest": "unknown (1st place, $250,000 prize, ny_anchors)",
+  "prize_pool": "unknown",
+  "notes": "From the Week 7 lineup-scores screenshot. Salaries matched against inputs/salary.csv (135562 slate); sum exactly $60,000. Total 205.68. Full CIN-BAL game stack (Burrow, Higgins, Chase + Flowers bring-back), two $5,600 players (Pollard 38, Concepcion 22) from CLE@TEN, the lowest total on the slate (36.5), and TB DST 27.",
+  "players": [
+   {
+    "name": "J. Burrow",
+    "team": "CIN",
+    "position": "QB",
+    "salary": 8300,
+    "points": 28.88,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "C. McCaffrey",
+    "team": "SF",
+    "position": "RB",
+    "salary": 8700,
+    "points": 19.0,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "T. Pollard",
+    "team": "TEN",
+    "position": "RB",
+    "salary": 5600,
+    "points": 38.0,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "Z. Flowers",
+    "team": "BAL",
+    "position": "WR",
+    "salary": 7800,
+    "points": 26.7,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "K. Concepcion Jr.",
+    "team": "CLE",
+    "position": "WR",
+    "salary": 5600,
+    "points": 22.2,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T. Higgins",
+    "team": "CIN",
+    "position": "WR",
+    "salary": 7000,
+    "points": 26.8,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T. Higbee",
+    "team": "LAR",
+    "position": "TE",
+    "salary": 4900,
+    "points": 2.4,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "J. Chase",
+    "team": "CIN",
+    "position": "WR",
+    "salary": 8800,
+    "points": 14.7,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "TB Buccaneers",
+    "team": "TB",
+    "position": "DST",
+    "salary": 3300,
+    "points": 27.0,
+    "roster_slot": "DEF"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 7,
+  "contest": "second Week 7 contest (1st place, $1,500 prize, stayeduptolate)",
+  "prize_pool": "unknown",
+  "notes": "From a second Week 7 lineup-scores screenshot. Salaries matched against inputs/salary.csv (135562 slate); they sum to $59,900. Total 228.78. Shares 7 of 9 players with the other Week 7 winner (Burrow, Chase, Higgins, Flowers, Pollard, Concepcion, TB DST): CIN-BAL full game stack plus the CLE@TEN cheap core. Only differences: Braelon Allen (NYJ RB, $6,300, 19.4) and McBride TE (25.1).",
+  "players": [
+   {
+    "name": "J. Burrow",
+    "team": "CIN",
+    "position": "QB",
+    "salary": 8300,
+    "points": 28.88,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "B. Allen",
+    "team": "NYJ",
+    "position": "RB",
+    "salary": 6300,
+    "points": 19.4,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "T. Pollard",
+    "team": "TEN",
+    "position": "RB",
+    "salary": 5600,
+    "points": 38.0,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "J. Chase",
+    "team": "CIN",
+    "position": "WR",
+    "salary": 8800,
+    "points": 14.7,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T. Higgins",
+    "team": "CIN",
+    "position": "WR",
+    "salary": 7000,
+    "points": 26.8,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "K. Concepcion Jr.",
+    "team": "CLE",
+    "position": "WR",
+    "salary": 5600,
+    "points": 22.2,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T. McBride",
+    "team": "ARI",
+    "position": "TE",
+    "salary": 7200,
+    "points": 25.1,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "Z. Flowers",
+    "team": "BAL",
+    "position": "WR",
+    "salary": 7800,
+    "points": 26.7,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "TB Buccaneers",
+    "team": "TB",
+    "position": "DST",
+    "salary": 3300,
+    "points": 27.0,
+    "roster_slot": "DEF"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 8,
+  "contest": "unknown (1st place, $200,000 prize, chucky503)",
+  "prize_pool": "unknown",
+  "notes": "From the Week 8 lineup-scores screenshot. Salaries matched against inputs/salary.csv (135859 slate); sum $59,900. Total 247.28. Full CIN stack minus a bring-back (Burrow 45.5, Chase, Higgins) plus Pollard from the same TEN@CIN game (79 pts, posted total 45.5, CIN -13.5), Braelon Allen again (LV@NYJ, 71 pts), Tuten + JAC DST from a 42-7 blowout. Henry (Q, foot) scored 4.5 and the lineup still won.",
+  "players": [
+   {
+    "name": "J. Burrow",
+    "team": "CIN",
+    "position": "QB",
+    "salary": 8300,
+    "points": 45.48,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "B. Allen",
+    "team": "NYJ",
+    "position": "RB",
+    "salary": 6600,
+    "points": 25.3,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "T. Pollard",
+    "team": "TEN",
+    "position": "RB",
+    "salary": 6200,
+    "points": 30.2,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "J. Chase",
+    "team": "CIN",
+    "position": "WR",
+    "salary": 8700,
+    "points": 28.6,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "M. Wilson",
+    "team": "ARI",
+    "position": "WR",
+    "salary": 6200,
+    "points": 25.8,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T. Higgins",
+    "team": "CIN",
+    "position": "WR",
+    "salary": 7100,
+    "points": 35.5,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "H. Henry",
+    "team": "NE",
+    "position": "TE",
+    "salary": 5200,
+    "points": 4.5,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "B. Tuten",
+    "team": "JAC",
+    "position": "RB",
+    "salary": 6900,
+    "points": 31.9,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "JAC Jaguars",
+    "team": "JAC",
+    "position": "DST",
+    "salary": 4700,
+    "points": 20.0,
+    "roster_slot": "DEF"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 10,
+  "contest": "unknown (1st place, $200,000 prize, jsirvent4)",
+  "prize_pool": "unknown",
+  "notes": "From the Week 10 lineup-scores screenshot; salaries matched against inputs/salary.csv (136490 slate). Total 260.92 (248.92 offense). Four players from DAL@SF, the slate's highest posted total (55.5, finished 86 pts): Prescott 38.4 (5 TD, 51 att) + Pickens 41.0 (3 TD) + Flournoy 16.1 plus McCaffrey 47.3 as the opposing-RB bring-back. Rest from game-script winners: E. Johnson (KC 35-13), Hubbard (27 carries, 2 TD), Smith-Njigba 171 yds, Higbee (LAR 34-6) min-price TE TD, IND DST.",
+  "players": [
+   {
+    "name": "D. Prescott",
+    "team": "DAL",
+    "position": "QB",
+    "salary": 7900,
+    "points": 38.42,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "E. Johnson",
+    "team": "KC",
+    "position": "RB",
+    "salary": 5100,
+    "points": 35.1,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "C. McCaffrey",
+    "team": "SF",
+    "position": "RB",
+    "salary": 9000,
+    "points": 47.3,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "G. Pickens",
+    "team": "DAL",
+    "position": "WR",
+    "salary": 7000,
+    "points": 41.0,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "J. Smith-Njigba",
+    "team": "SEA",
+    "position": "WR",
+    "salary": 9500,
+    "points": 30.1,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "R. Flournoy",
+    "team": "DAL",
+    "position": "WR",
+    "salary": 5500,
+    "points": 16.1,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T. Higbee",
+    "team": "LAR",
+    "position": "TE",
+    "salary": 4600,
+    "points": 9.2,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "C. Hubbard",
+    "team": "CAR",
+    "position": "RB",
+    "salary": 7200,
+    "points": 31.7,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "IND Colts",
+    "team": "IND",
+    "position": "DST",
+    "salary": 4100,
+    "points": 12.0,
+    "roster_slot": "DEF"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 11,
+  "contest": "unknown (1st place, $200,000 prize, breezeproduction)",
+  "prize_pool": "unknown",
+  "notes": "From the Week 11 lineup-scores screenshot. Total 221.2 (211.2 offense). Spread across six games with only two 2-player mini-stacks: Prescott + Pickens (DAL@TEN, 51-30), Emmett Johnson + Kelce (KC 34-7, no QB), Hubbard + CAR DST (CAR 35-33). Coleman (DEN RB $6,500) 3 TD = 35.9 was the swing piece (model: 13.2 proj / 26.6 ceil). DST scored 10 despite allowing 33. Every piece was in our player pool; our best of 150 scored ~174 offense-only (nflverse) vs ~208 for this lineup.",
+  "players": [
+   {
+    "name": "D. Prescott",
+    "team": "DAL",
+    "position": "QB",
+    "salary": 8200,
+    "points": 38.9,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "C. Hubbard",
+    "team": "CAR",
+    "position": "RB",
+    "salary": 7900,
+    "points": 29.0,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "E. Johnson",
+    "team": "KC",
+    "position": "RB",
+    "salary": 6200,
+    "points": 25.3,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "D. Moore",
+    "team": "BUF",
+    "position": "WR",
+    "salary": 6900,
+    "points": 19.1,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "G. Pickens",
+    "team": "DAL",
+    "position": "WR",
+    "salary": 7500,
+    "points": 23.3,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "P. Washington",
+    "team": "JAC",
+    "position": "WR",
+    "salary": 7200,
+    "points": 17.3,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T. Kelce",
+    "team": "KC",
+    "position": "TE",
+    "salary": 5400,
+    "points": 22.4,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "J. Coleman",
+    "team": "DEN",
+    "position": "RB",
+    "salary": 6500,
+    "points": 35.9,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "CAR Panthers",
+    "team": "CAR",
+    "position": "DST",
+    "salary": 3600,
+    "points": 10.0,
+    "roster_slot": "DEF"
+   }
+  ]
+ },
+ {
+  "season": 2026,
+  "week": 12,
+  "contest": "unknown (1st place, $200,000 prize, scout326)",
+  "prize_pool": "unknown",
+  "notes": "From the Week 12 lineup-scores screenshot. Total 214.24 (194.24 offense), total salary $59,900. Five-plus games, no same-team QB stack: Stroud + Flowers (HOU-BAL 26-23, QB with opposing WR), Bijan + Hockenson (ATL@MIN), Meyers + Rodriguez (JAC 37-20, no QB), Stevenson (NE 35-10 vs backup-QB LAC) + WAS DST. Swing pieces were two 3-TD RBs: Stevenson 43.0 (18 car, 109 yds; model 10.1 proj / 28.0 ceil, was on our manual chalk-exclusion list so every Week 12 lineup missed him) and Rodriguez 21.8 (38 yds, 3 TD; model 7.6 / 21.5, our Tuten-replacement boost was right). Our model had Stroud 19.2, Flowers 13.5, JSN 24.6, Meyers 10.2, Hockenson 9.2, Bijan 15.4, WAS 9.3. Five of nine players appeared across our Week 12 sets, but never together.",
+  "players": [
+   {
+    "name": "C. Stroud",
+    "team": "HOU",
+    "position": "QB",
+    "salary": 7500,
+    "points": 27.54,
+    "roster_slot": "QB"
+   },
+   {
+    "name": "B. Robinson",
+    "team": "ATL",
+    "position": "RB",
+    "salary": 8700,
+    "points": 28.3,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "R. Stevenson",
+    "team": "NE",
+    "position": "RB",
+    "salary": 6300,
+    "points": 43.0,
+    "roster_slot": "RB"
+   },
+   {
+    "name": "Z. Flowers",
+    "team": "BAL",
+    "position": "WR",
+    "salary": 7400,
+    "points": 22.5,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "J. Smith-Njigba",
+    "team": "SEA",
+    "position": "WR",
+    "salary": 9300,
+    "points": 26.3,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "J. Meyers",
+    "team": "JAC",
+    "position": "WR",
+    "salary": 5800,
+    "points": 9.0,
+    "roster_slot": "WR"
+   },
+   {
+    "name": "T. Hockenson",
+    "team": "MIN",
+    "position": "TE",
+    "salary": 5300,
+    "points": 15.8,
+    "roster_slot": "TE"
+   },
+   {
+    "name": "C. Rodriguez Jr.",
+    "team": "JAC",
+    "position": "RB",
+    "salary": 6200,
+    "points": 21.8,
+    "roster_slot": "FLEX"
+   },
+   {
+    "name": "WAS Commanders",
+    "team": "WAS",
+    "position": "DST",
+    "salary": 3400,
+    "points": 20.0,
+    "roster_slot": "DEF"
+   }
+  ]
+ }
 ]
