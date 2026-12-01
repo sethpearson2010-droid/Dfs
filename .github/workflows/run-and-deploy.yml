@@ -52,6 +52,11 @@ on:
         description: "Comma-separated player names to LOCK into every lineup (e.g. a backup about to start due to an injury elsewhere the box scores don't reflect yet). For num_lineups > 1, append ':N' to a name to lock them into only N of the batch instead of all of it, e.g. 'Jayden Daniels:20'. Leave blank for none."
         required: false
         default: ""
+      player_caps:
+        description: "Optional per-player hard exposure caps for the batch, e.g. 'Rhamondre Stevenson:15%, Chase:20' (a number is a max count of lineups, a % is a share). Use instead of exclude_players to limit chalk without starving the builder. Leave blank for none."
+        required: false
+        default: ""
+        type: string
       mark_out:
         description: "Optional comma-separated player names to treat as OUT, as if FanDuel's indicator said O (use after inactives drop). A starting QB marked out auto-promotes his backup and teammates get injury-replacement boosts. Leave blank for none."
         required: false
@@ -140,6 +145,7 @@ jobs:
           CORES: ${{ inputs.cores }}
           MAX_PER_GAME: ${{ inputs.max_per_game }}
           MARK_OUT: ${{ inputs.mark_out }}
+          PLAYER_CAPS: ${{ inputs.player_caps }}
           CLEAR_INJURY: ${{ inputs.clear_injury }}
         run: |
           ARGS="--season ${{ inputs.season }} --salary-csv inputs/salary.csv --output output/players.json"
@@ -176,6 +182,7 @@ jobs:
           echo "Running: python -m nfl_dfs.main $ARGS --exclude-players [see above] --include-players [see above]"
           CORE_ARGS=()
           if [ -n "$MAX_PER_GAME" ]; then CORE_ARGS+=(--max-per-game "$MAX_PER_GAME"); fi
+          if [ -n "$PLAYER_CAPS" ]; then CORE_ARGS+=(--cap "$PLAYER_CAPS"); fi
           if [ -n "$MARK_OUT" ]; then CORE_ARGS+=(--mark-out "$MARK_OUT"); fi
           if [ -n "$CLEAR_INJURY" ]; then CORE_ARGS+=(--clear-injury "$CLEAR_INJURY"); fi
           IFS='|' read -r -a CORE_PARTS <<< "$CORES"

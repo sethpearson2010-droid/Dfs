@@ -307,6 +307,8 @@ EXPOSURE_PENALTY_FACTOR = 0.1
 # batch (Week 6: ARI-LAR held 21-30% of slots and scored 34 pts total).
 # Soft cap, same noise-penalty mechanism as the per-player cap.
 MAX_GAME_SLOT_SHARE = 0.15
+# straight rejections before a stuck stack plan is dropped for that lineup slot (see build_many)
+PLAN_ABANDON_AFTER = 30
 
 
 class LineupBuilder:
@@ -459,6 +461,7 @@ class LineupBuilder:
         max_count: int = MAX_LINEUPS,
         cores: list[tuple[list[str], int]] | None = None,
         max_per_game: int | None = None,
+        player_caps: dict[str, tuple[str, float]] | None = None,
     ) -> list[Lineup]:
         """Builds up to `count` (capped at MAX_LINEUPS) diverse
         lineups at one risk level. Each candidate lineup is built with
@@ -515,6 +518,20 @@ class LineupBuilder:
         max_uses_questionable = max(1, round(min(max_exposure_pct, QUESTIONABLE_MAX_EXPOSURE_PCT) * count))
         max_uses_backup_qb = max(1, round(min(max_exposure_pct, BACKUP_QB_MAX_EXPOSURE_PCT) * count))
         max_uses_dst = max(1, round(min(max_exposure_pct, DST_MAX_EXPOSURE_PCT) * count))
+
+        # per-player hard exposure caps (--cap). Unlike the global
+        # max_exposure_pct above (a soft noise penalty), these are
+        # enforced: a candidate containing a capped player who has
+        # already reached his limit is rejected outright.
+        cap_by_name: dict[str, int] = {}
+        for query, (kind, value) in (player_caps or {}).items():
+            limit = max(0, round(value * count)) if kind == "pct" else int(value)
+            nq = normalize_name(query)
+            hits = [p for p in players if nq and nq in normalize_name(p.player_name)]
+            for p in hits:
+                cap_by_name[p.player_name] = limit
+            shown = ", ".join(p.player_name for p in hits) or "(none)"
+            print(f"--cap '{query}' = max {limit} of {count} lineups; matched: {shown}")
         attempts = 0
         max_attempts = min(count * MAX_ATTEMPTS_PER_LINEUP, MAX_TOTAL_ATTEMPTS)
         seed_counter = seed_offset
@@ -744,6 +761,9 @@ class LineupBuilder:
             noise = {p.player_name: 1 + rng.uniform(-noise_magnitude, noise_magnitude) for p in players}
 
             for p in players:
+                if cap_by_name and usage_count.get(p.player_name, 0) >= cap_by_name.get(p.player_name, 10**9):
+                    noise[p.player_name] = noise.get(p.player_name, 1.0) * EXPOSURE_PENALTY_FACTOR
+                    continue
                 if p.position == Position.QB and p.is_backup_qb and not p.is_injury_replacement_qb:
                     cap = max_uses_backup_qb
                 elif p.injury_status.upper() == "Q":
@@ -773,7 +793,17 @@ class LineupBuilder:
                 if lock_usage_count.get(p.player_name, 0)
                 < lock_target_counts.get(normalize_name(p.player_name), count)
             ]
-            if len(accepted) < len(stack_plan) and stack_plan[len(accepted)]:
+            # The plan for slot len(accepted) is re-proposed on every
+            # attempt until a lineup is accepted, so a plan that can never
+            # satisfy a hard constraint (e.g. a 5-player game stack under
+            # --max-per-game 4) would stall the whole batch at that index.
+            # After PLAN_ABANDON_AFTER straight rejections, build that
+            # slot without the plan instead.
+            if (
+                len(accepted) < len(stack_plan)
+                and stack_plan[len(accepted)]
+                and consecutive_rejections < PLAN_ABANDON_AFTER
+            ):
                 planned = stack_plan[len(accepted)]
                 planned_names = {pp.player_name for pp in planned}
                 planned_has_qb = any(pp.position == Position.QB for pp in planned)
@@ -786,6 +816,16 @@ class LineupBuilder:
                     < lock_target_counts.get(normalize_name(p.player_name), count)
                 ]
                 current_locked = planned + extras
+
+            if cap_by_name:
+                # a capped-out player can't stay locked/planned: dropping
+                # him here (instead of rejecting every candidate that
+                # contains him) is what keeps a --cap on a stacked QB or
+                # receiver from stalling the batch at zero lineups.
+                current_locked = [
+                    p for p in current_locked
+                    if usage_count.get(p.player_name, 0) < cap_by_name.get(p.player_name, 10**9)
+                ]
 
             self._random = random.Random(seed_counter)
             candidate = self.build(
@@ -819,6 +859,14 @@ class LineupBuilder:
                 locked_override=current_locked,
             )
             if candidate is None:
+                continue
+
+            if cap_by_name and any(
+                slot.player.player_name in cap_by_name
+                and usage_count.get(slot.player.player_name, 0) >= cap_by_name[slot.player.player_name]
+                for slot in candidate.slots
+            ):
+                consecutive_rejections += 1
                 continue
 
             if max_per_game:

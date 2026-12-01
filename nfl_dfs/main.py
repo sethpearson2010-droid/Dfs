@@ -81,6 +81,26 @@ def _split_names(value: str | None) -> list[str] | None:
     return names or None
 
 
+def _parse_caps(value: str | None) -> dict[str, tuple[str, float]] | None:
+    """'A:15%, B:3' -> {'A': ('pct', 0.15), 'B': ('n', 3)}"""
+    if not value:
+        return None
+    caps: dict[str, tuple[str, float]] = {}
+    for part in value.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        name, _, limit = part.rpartition(":")
+        name, limit = name.strip(), limit.strip()
+        if not name or not limit:
+            raise SystemExit(f"--cap entry '{part}' must look like 'Name:5' or 'Name:20%'")
+        try:
+            caps[name] = ("pct", float(limit[:-1]) / 100) if limit.endswith("%") else ("n", float(int(limit)))
+        except ValueError:
+            raise SystemExit(f"--cap entry '{part}': limit must be a whole number or a percentage")
+    return caps or None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the FanDuel DFS vulnerability/value/lineup pipeline.")
     parser.add_argument("--season", type=int, required=True, help="Season year, e.g. 2026")
@@ -181,6 +201,21 @@ def main() -> None:
         default=None,
         help="Comma-separated player names whose injury indicator should be blanked (e.g. a "
         "Questionable player confirmed active). Same matching as --mark-out.",
+    )
+    parser.add_argument(
+        "--cap",
+        default=None,
+        help="Per-player HARD exposure caps for a lineup batch, e.g. 'Rhamondre Stevenson:15%%, "
+        "Ja\'Marr Chase:20'. A plain number is a max count of lineups; a %% is a share of the batch. "
+        "Use this instead of --exclude-players to limit a chalky player without removing him "
+        "(excluding many players can starve the builder). Names match a normalized substring.",
+    )
+    parser.add_argument(
+        "--min-lineups",
+        type=int,
+        default=None,
+        help="Exit with an error if fewer than this many lineups are built. The run always prints a "
+        "warning when fewer than --num-lineups come out; this makes it a hard failure.",
     )
     parser.add_argument(
         "--include-players",
@@ -307,6 +342,8 @@ def main() -> None:
         simulate=args.simulate,
         cores=parse_cores(args.core),
         max_per_game=args.max_per_game,
+        player_caps=_parse_caps(args.cap),
+        min_lineups=args.min_lineups,
         mark_out=_split_names(args.mark_out),
         clear_injury=_split_names(args.clear_injury),
     )

@@ -146,6 +146,8 @@ class DfsPipeline:
         max_per_game: int | None = None,
         mark_out: list[str] | None = None,
         clear_injury: list[str] | None = None,
+        player_caps: dict[str, tuple[str, float]] | None = None,
+        min_lineups: int | None = None,
     ) -> None:
         self._write_run_config(
             output_path,
@@ -389,6 +391,7 @@ class DfsPipeline:
                     seed_offset=seed_offset,
                     cores=cores,
                     max_per_game=max_per_game,
+                    player_caps=player_caps,
                 )
 
             if simulate:
@@ -408,6 +411,9 @@ class DfsPipeline:
             else:
                 lineups = _build()
             self._write_lineup_set(lineups, single_risk_level, output_path)
+            self._warn_if_short(
+                len(lineups), num_lineups, min_lineups, exclude_players, mark_out, max_per_game, player_caps, cores
+            )
         else:
             lineup = self._lineup_builder.build(
                 player_values,
@@ -733,6 +739,31 @@ class DfsPipeline:
                 f"Injury replacement boost: {beneficiary.player_name} (+{int(boost * 100)}%) filling in "
                 f"for {vacated.player_name} ({team} {position.value})"
             )
+
+    @staticmethod
+    def _warn_if_short(built, requested, min_lineups, exclude_players, mark_out, max_per_game, player_caps, cores) -> None:
+        """Makes an under-delivered batch impossible to miss. The builder
+        stops when diversity or exclusion constraints leave too few
+        distinct valid lineups; before this, the only sign was a short
+        lineups.json (a Week 12 run with 9 players excluded returned 1
+        lineup instead of 150)."""
+        if built < requested:
+            causes = []
+            if exclude_players:
+                causes.append(f"{len(exclude_players)} --exclude-players")
+            if player_caps:
+                causes.append(f"{len(player_caps)} --cap rule(s)")
+            if max_per_game:
+                causes.append(f"--max-per-game {max_per_game}")
+            if cores:
+                causes.append("--core overlap limits")
+            hint = (" Likely constraints: " + ", ".join(causes) + ". Loosen one, or use --cap instead of "
+                    "excluding players.") if causes else ""
+            msg = f"WARNING: built {built} of {requested} requested lineups.{hint}"
+            print(msg)
+            print(f"::warning::{msg}")  # shows as an annotation on a GitHub Actions run
+        if min_lineups and built < min_lineups:
+            raise SystemExit(f"Only {built} lineups built, below --min-lineups {min_lineups}.")
 
     @staticmethod
     def _apply_injury_overrides(salaries, mark_out: list[str] | None, clear_injury: list[str] | None) -> None:
