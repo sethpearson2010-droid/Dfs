@@ -144,6 +144,8 @@ class DfsPipeline:
         simulate: bool = False,
         cores: list[tuple[list[str], int]] | None = None,
         max_per_game: int | None = None,
+        mark_out: list[str] | None = None,
+        clear_injury: list[str] | None = None,
     ) -> None:
         self._write_run_config(
             output_path,
@@ -212,6 +214,11 @@ class DfsPipeline:
             from nfl_dfs.news import apply_news, fetch_injury_news
 
             apply_news(salaries, fetch_injury_news())
+
+        # after news so a deliberate manual override always wins, and
+        # before backup-QB detection so a QB marked out here triggers
+        # the same auto-replacement logic as a real FanDuel "O" flag.
+        self._apply_injury_overrides(salaries, mark_out, clear_injury)
 
         # deliberately NOT merged into include_players: that would
         # LOCK the auto-detected backup into every lineup of the
@@ -726,6 +733,38 @@ class DfsPipeline:
                 f"Injury replacement boost: {beneficiary.player_name} (+{int(boost * 100)}%) filling in "
                 f"for {vacated.player_name} ({team} {position.value})"
             )
+
+    @staticmethod
+    def _apply_injury_overrides(salaries, mark_out: list[str] | None, clear_injury: list[str] | None) -> None:
+        """Edits injury designations on the loaded salary rows, exactly
+        as if the salary CSV's own indicator column had been changed.
+
+        mark_out sets the indicator to "O" (so the player is excluded,
+        a QB triggers backup-QB auto-detection, and the RB/WR/TE
+        injury-replacement boosts fire for his teammates).
+        clear_injury blanks it (e.g. a Q-tagged player confirmed active
+        at inactives time). Names match on a normalized substring of
+        the player's full name; each request prints what it matched so
+        a typo or an over-broad name is visible, not silent."""
+        for names, label, new_status, new_details in (
+            (mark_out, "--mark-out", "O", "manual override"),
+            (clear_injury, "--clear-injury", "", ""),
+        ):
+            if not names:
+                continue
+            for raw in names:
+                query = normalize_name(raw)
+                if not query:
+                    continue
+                matched = []
+                # SalaryEntry is frozen, so swap in a modified copy.
+                for i, entry in enumerate(salaries):
+                    if query in normalize_name(entry.player_name):
+                        salaries[i] = replace(entry, injury_status=new_status, injury_details=new_details)
+                        matched.append(entry)
+                shown = ", ".join(f"{e.player_name} ({e.team})" for e in matched) or "(none)"
+                warn = "  <-- matched several players, use a fuller name" if len(matched) > 1 else ""
+                print(f"{label} '{raw}' matched: {shown}{warn}")
 
     def _apply_manual_exclusions(self, player_values, exclude_players: list[str] | None) -> None:
         """Zeroes out and flags any player matching a name in

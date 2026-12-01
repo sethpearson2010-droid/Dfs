@@ -52,6 +52,16 @@ on:
         description: "Comma-separated player names to LOCK into every lineup (e.g. a backup about to start due to an injury elsewhere the box scores don't reflect yet). For num_lineups > 1, append ':N' to a name to lock them into only N of the batch instead of all of it, e.g. 'Jayden Daniels:20'. Leave blank for none."
         required: false
         default: ""
+      mark_out:
+        description: "Optional comma-separated player names to treat as OUT, as if FanDuel's indicator said O (use after inactives drop). A starting QB marked out auto-promotes his backup and teammates get injury-replacement boosts. Leave blank for none."
+        required: false
+        default: ""
+        type: string
+      clear_injury:
+        description: "Optional comma-separated player names whose Q/D/O indicator should be cleared (e.g. confirmed active). Leave blank for none."
+        required: false
+        default: ""
+        type: string
       max_per_game:
         description: "Optional hard cap on offensive players (DST excluded) from the same game in any lineup, e.g. 4. Leave blank for no cap."
         required: false
@@ -129,6 +139,8 @@ jobs:
           LEAN_GAME: ${{ inputs.lean_game }}
           CORES: ${{ inputs.cores }}
           MAX_PER_GAME: ${{ inputs.max_per_game }}
+          MARK_OUT: ${{ inputs.mark_out }}
+          CLEAR_INJURY: ${{ inputs.clear_injury }}
         run: |
           ARGS="--season ${{ inputs.season }} --salary-csv inputs/salary.csv --output output/players.json"
           if [ "${{ inputs.explore }}" = "true" ]; then
@@ -164,6 +176,8 @@ jobs:
           echo "Running: python -m nfl_dfs.main $ARGS --exclude-players [see above] --include-players [see above]"
           CORE_ARGS=()
           if [ -n "$MAX_PER_GAME" ]; then CORE_ARGS+=(--max-per-game "$MAX_PER_GAME"); fi
+          if [ -n "$MARK_OUT" ]; then CORE_ARGS+=(--mark-out "$MARK_OUT"); fi
+          if [ -n "$CLEAR_INJURY" ]; then CORE_ARGS+=(--clear-injury "$CLEAR_INJURY"); fi
           IFS='|' read -r -a CORE_PARTS <<< "$CORES"
           for part in "${CORE_PARTS[@]}"; do
             trimmed="$(printf '%s' "$part" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"

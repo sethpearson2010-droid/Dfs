@@ -1108,6 +1108,31 @@ into the same unquoted `$ARGS` string used for every other input
 (which are all single tokens like numbers) — folding a multi-word
 value into that pattern would break bash's word-splitting.
 
+### Changing injury designations without editing the CSV (`--mark-out`, `--clear-injury`)
+
+After inactives come out (about 90 minutes before kickoff), the salary
+file's indicators are usually stale. Instead of hand-editing a copy of
+the CSV:
+
+```
+python -m nfl_dfs.main --season 2026 --salary-csv inputs/salary.csv \
+    --mark-out "Brock Purdy, Bhayshul Tuten" --clear-injury "Derrick Henry"
+```
+
+- `--mark-out` sets the indicator to `O`, so the player is excluded
+  **and** the injury logic runs: a starting QB marked out auto-promotes
+  his backup, and teammates get the usual replacement boosts. This is
+  the difference from `--exclude-players`, which only zeroes the player.
+- `--clear-injury` blanks the indicator (e.g. a Questionable player
+  confirmed active, so the Q discount and 15% cap no longer apply).
+- Names match on a normalized substring of the full name. Each name
+  prints what it matched, and warns when it matched several players
+  (use a fuller name, e.g. "Jakobi Meyers" not "Meyers").
+- Also available as the `mark_out` / `clear_injury` workflow inputs.
+- Applied after `--use-news`, so a manual override always wins.
+- Verified identical to editing the CSV: a Week 12 run with these flags
+  produced the same projections for all 471 players.
+
 ### Forcing a player back in (`--include-players`) — a real lock, not just "made eligible"
 
 The flip side of exclusion: a backup who's about to start because the
@@ -1605,3 +1630,24 @@ this tool's export is broken.
 - `https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_{season}.csv`
 - `https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv`
 - `https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_{season}.csv.gz` (streamed, not fully loaded into memory — see `_stream_pbp_rows` in `nflverse.py`)
+
+
+## Tools (`tools/`)
+
+Helper scripts that are not part of the pipeline itself.
+
+- `tools/select_entries.py` — picks a diverse final entry list from one
+  or more built lineup pools (blend rank, max overlap, per-player and
+  per-QB exposure caps, drops lineups whose DST opposes a rostered
+  player). `python3 tools/select_entries.py --help`.
+- `tools/backtest.py` — `make-cache` truncates a full nflverse cache to
+  weeks 1..N so a build behaves like it did pre-game; `score` grades a
+  `lineups.json` against actual results (offense-only nflverse PPR
+  points) and compares to a winner's score. The module docstring has the
+  full step-by-step.
+
+Backtest findings so far (Weeks 8, 10, 11, 12): blanket exclusion of the
+model's most-used players lowered lineup quality and starved the builder
+(1 to 64 lineups returned instead of 150), because those players beat
+their projections every week. Prefer exposure caps and varied stacks over
+excluding chalk.

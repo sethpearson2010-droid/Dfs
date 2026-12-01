@@ -74,6 +74,13 @@ def parse_cores(raw_cores: list[str]) -> list[tuple[list[str], int]]:
     return cores
 
 
+def _split_names(value: str | None) -> list[str] | None:
+    if not value:
+        return None
+    names = [n.strip() for n in value.split(",") if n.strip()]
+    return names or None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the FanDuel DFS vulnerability/value/lineup pipeline.")
     parser.add_argument("--season", type=int, required=True, help="Season year, e.g. 2026")
@@ -159,6 +166,21 @@ def main() -> None:
         "(is_out) — use this for late-breaking news or a personal judgment call, regardless of "
         "whether FanDuel's own injury designation has caught up yet. Matches on a normalized, "
         "substring-tolerant basis, so 'Trubisky' alone is enough.",
+    )
+    parser.add_argument(
+        "--mark-out",
+        default=None,
+        help="Comma-separated player names to treat as OUT, exactly as if the salary CSV's injury "
+        "indicator said 'O' (e.g. after inactives are released). Unlike --exclude-players, this "
+        "flows through the injury logic: a starting QB marked out auto-promotes his backup, and "
+        "teammates get the usual injury-replacement boosts. Matches a normalized substring of the "
+        "full name; the run prints what each name matched.",
+    )
+    parser.add_argument(
+        "--clear-injury",
+        default=None,
+        help="Comma-separated player names whose injury indicator should be blanked (e.g. a "
+        "Questionable player confirmed active). Same matching as --mark-out.",
     )
     parser.add_argument(
         "--include-players",
@@ -285,6 +307,8 @@ def main() -> None:
         simulate=args.simulate,
         cores=parse_cores(args.core),
         max_per_game=args.max_per_game,
+        mark_out=_split_names(args.mark_out),
+        clear_injury=_split_names(args.clear_injury),
     )
 
     print(f"Done. Wrote player values to {args.output}")
