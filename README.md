@@ -1133,6 +1133,22 @@ python -m nfl_dfs.main --season 2026 --salary-csv inputs/salary.csv \
 - Verified identical to editing the CSV: a Week 12 run with these flags
   produced the same projections for all 471 players.
 
+### Limiting a player without removing him (`--cap`, `--min-lineups`)
+
+```
+python -m nfl_dfs.main ... --num-lineups 150 --cap "Rhamondre Stevenson:15%, Ja'Marr Chase:20"
+```
+
+- `Name:N` is a hard maximum count of lineups; `Name:15%` is a share of the
+  batch. `Name:0` keeps him out of the batch entirely.
+- Unlike the global 30% exposure setting (a soft penalty), `--cap` is
+  enforced: a lineup that would exceed it is rejected, and a capped-out
+  player is dropped from planned stacks/locks instead of stalling the batch.
+- Caps apply per batch. Also available as the `player_caps` workflow input.
+- If fewer lineups than `--num-lineups` are built, the run prints a warning
+  (and a GitHub Actions `::warning::` annotation). `--min-lineups N` turns that
+  into a failed run.
+
 ### Forcing a player back in (`--include-players`) — a real lock, not just "made eligible"
 
 The flip side of exclusion: a backup who's about to start because the
@@ -1646,8 +1662,14 @@ Helper scripts that are not part of the pipeline itself.
   points) and compares to a winner's score. The module docstring has the
   full step-by-step.
 
-Backtest findings so far (Weeks 8, 10, 11, 12): blanket exclusion of the
-model's most-used players lowered lineup quality and starved the builder
-(1 to 64 lineups returned instead of 150), because those players beat
-their projections every week. Prefer exposure caps and varied stacks over
+Backtest findings (Weeks 8, 10, 11, 12; 150 lineups each, scored as % of the
+winner's offense-only score): blanket exclusion of the model's nine most-used
+players lowered quality in every week. Best lineup 60-79% of the winner without
+them vs 73-94% with them, and the average lineup scored about 20 points less.
+Those players beat their projections every week (18-20 actual points each vs
+16-17 projected). Prefer `--cap` (exposure limits) and varied stacks over
 excluding chalk.
+
+An earlier version of this backtest wrongly showed the excluded builds
+starving (1 to 64 lineups). That was a builder bug, fixed later: a stack plan
+that violated `--max-per-game` was re-proposed forever and stalled the batch.
