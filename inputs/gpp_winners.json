@@ -970,5 +970,86 @@
         "roster_slot": "DEF"
       }
     ]
+  },
+  {
+    "season": 2026,
+    "week": 13,
+    "contest": "unknown (1st place, $125,000 prize, carney259 - SaberSim)",
+    "prize_pool": "unknown",
+    "notes": "From the Week 13 lineup-scores screenshot. Total 196.82 (192.82 offense), salary $59,900. Seven games: one 3-man game stack (SF@NYG: Purdy + Kittle + NYG RB Singletary as the bring-back), everything else a single player per game, and a low-scoring CIN DST (4.0). Swing pieces: Jefferson 37.4 (13 rec, 219 yds), Purdy 32.3 (4 TD), Odunze 30.4 (2 TD), Golden 25.6, Allgeier 24.3 (29 car, 141 yds, FLEX). Pre-game model (cache through Week 12): Purdy 16.1 proj/24.9 ceil (QB6), Singletary 3.8/9.1, Irving 20.5/31.1 (RB6), Golden 14.6/30.6 (WR9), Odunze 11.3/18.8 (WR18), Jefferson 19.0/23.4 (WR3), Kittle 13.2/16.3 (TE1), Allgeier 7.9/21.0 (RB21), CIN D 9.8/15.8. Our 150-lineup build used them in 15/0/45/45/1/2/8/2/22 lineups; Purdy+Kittle together in 5. Best of 150 was 79% of the winner's offense-only score. Jefferson, the model's WR3, appeared in only 2 of 150.",
+    "players": [
+      {
+        "name": "B. Purdy",
+        "team": "SF",
+        "position": "QB",
+        "salary": 8300,
+        "points": 32.32,
+        "roster_slot": "QB"
+      },
+      {
+        "name": "D. Singletary",
+        "team": "NYG",
+        "position": "RB",
+        "salary": 5000,
+        "points": 10.2,
+        "roster_slot": "RB"
+      },
+      {
+        "name": "B. Irving",
+        "team": "TB",
+        "position": "RB",
+        "salary": 7700,
+        "points": 19.3,
+        "roster_slot": "RB"
+      },
+      {
+        "name": "M. Golden",
+        "team": "GB",
+        "position": "WR",
+        "salary": 7400,
+        "points": 25.6,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "R. Odunze",
+        "team": "CHI",
+        "position": "WR",
+        "salary": 6100,
+        "points": 30.4,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "J. Jefferson",
+        "team": "MIN",
+        "position": "WR",
+        "salary": 8500,
+        "points": 37.4,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "G. Kittle",
+        "team": "SF",
+        "position": "TE",
+        "salary": 6700,
+        "points": 13.3,
+        "roster_slot": "TE"
+      },
+      {
+        "name": "T. Allgeier",
+        "team": "ARI",
+        "position": "RB",
+        "salary": 5800,
+        "points": 24.3,
+        "roster_slot": "FLEX"
+      },
+      {
+        "name": "CIN Bengals",
+        "team": "CIN",
+        "position": "DST",
+        "salary": 4400,
+        "points": 4.0,
+        "roster_slot": "DEF"
+      }
+    ]
   }
 ]
