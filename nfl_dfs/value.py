@@ -427,6 +427,15 @@ class ValueCalculator:
         """Returns (adjusted_ceiling, opportunity_multiplier)."""
         if advanced is None:
             return ceiling_projection, 1.0
+        # WOPR and red-zone touch share describe pass catchers and
+        # runners. QBs, kickers and defenses have no meaningful value
+        # for them, but nflverse still produces a tiny non-zero league
+        # average for QB, so the "no league average" guard below never
+        # fired: every QB scored wopr_rel = -1 against that average and
+        # was dragged to a 0.825x ceiling (1 + 0.35 * -0.5), ~17% below
+        # its true ceiling.
+        if position in (Position.QB, Position.K, Position.DST):
+            return ceiling_projection, 1.0
 
         league_wopr = self._league_avg_wopr_by_position.get(position, 0.0)
         league_rz_share = self._league_avg_rz_share_by_position.get(position, 0.0)
