@@ -1051,5 +1051,86 @@
         "roster_slot": "DEF"
       }
     ]
+  },
+  {
+    "season": 2026,
+    "week": 14,
+    "contest": "unknown (1st place, $200,000 prize, breeze18 - Stokastic)",
+    "prize_pool": "unknown",
+    "notes": "From the Week 14 lineup-scores screenshot. Total 234.44 (218.44 offense), salary $60,000. Salaries from inputs/salary.csv (slate 137707). Four games: a 3-man game stack (TEN@DET: Goff + Jameson Williams + TEN WR Tate as the bring-back), a SEA trio (Smith-Njigba + Charbonnet + SEA DST vs NYG), a CAR pair (Hubbard + Tremble, NO@CAR 52-35) and Monangai alone. Swing pieces: Smith-Njigba 41.6 (7 rec, 171 yds, 3 TD), Hubbard 41.5 (31 car, 174 yds, 3 TD, FLEX), Williams 31.5 (6 rec, 132 yds, 1 TD), Goff 25.84, Tremble 23.2 at $4,800 (2 TD). Pre-game model (cache through Week 13): Goff 18.1 proj/30.7 ceil (QB5), Charbonnet 10.5/13.4 (RB18), Monangai 8.6/23.6 (RB25), Smith-Njigba 23.9/37.0 (WR2), Tate 15.0/26.5 (WR8), Williams 12.1/25.8 (WR14), Tremble 4.8/12.5 (TE21), Hubbard 21.0/35.0 (RB4), SEA D 10.3/16.3 (DST2). Our 150-lineup rebuild (risk 8, stack-first, skip-redzone) used them in 19/0/25/45/30/19/3/45/22 lineups; Goff+Williams together in 11, Goff+Williams+Tate in 2, Hubbard+Tremble in 3. Best of 150 was 94% of the winner's offense-only score (nflverse PPR points), top-10 average 80% (suffix-safe name matching). No lineup held more than 4 of the 9 winning pieces, and Charbonnet was in none. The salary file was from Friday: 36 of 150 lineups held a player with no Week 14 snaps or stats, mostly D'Andre Swift (Q, 22 lineups). Rebuilding with Swift, Judkins and Waller marked out cut that to 7, raised Monangai from 25 to 45 lineups and lifted the top-10 average to 89% (hindsight, one week).",
+    "players": [
+      {
+        "name": "J. Goff",
+        "team": "DET",
+        "position": "QB",
+        "salary": 7700,
+        "points": 25.84,
+        "roster_slot": "QB"
+      },
+      {
+        "name": "Z. Charbonnet",
+        "team": "SEA",
+        "position": "RB",
+        "salary": 6500,
+        "points": 15.9,
+        "roster_slot": "RB"
+      },
+      {
+        "name": "K. Monangai",
+        "team": "CHI",
+        "position": "RB",
+        "salary": 5900,
+        "points": 15.7,
+        "roster_slot": "RB"
+      },
+      {
+        "name": "J. Smith-Njigba",
+        "team": "SEA",
+        "position": "WR",
+        "salary": 9200,
+        "points": 41.6,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "C. Tate",
+        "team": "TEN",
+        "position": "WR",
+        "salary": 6700,
+        "points": 23.2,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "J. Williams",
+        "team": "DET",
+        "position": "WR",
+        "salary": 6800,
+        "points": 31.5,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "T. Tremble",
+        "team": "CAR",
+        "position": "TE",
+        "salary": 4800,
+        "points": 23.2,
+        "roster_slot": "TE"
+      },
+      {
+        "name": "C. Hubbard",
+        "team": "CAR",
+        "position": "RB",
+        "salary": 7900,
+        "points": 41.5,
+        "roster_slot": "FLEX"
+      },
+      {
+        "name": "SEA Seahawks",
+        "team": "SEA",
+        "position": "DST",
+        "salary": 4500,
+        "points": 16.0,
+        "roster_slot": "DEF"
+      }
+    ]
   }
 ]
