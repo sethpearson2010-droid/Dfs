@@ -20,6 +20,10 @@ import json
 import os
 import shutil
 import statistics
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from nfl_dfs.name_matching import normalize_name  # noqa: E402
 
 
 def make_cache(a):
@@ -54,7 +58,7 @@ def score(a):
     pts = {}
     for r in csv.DictReader(open(os.path.join(a.full, "stats_player_week_2026.csv"))):
         if r["season_type"] == "REG" and int(r["week"]) == a.week:
-            pts[r["player_display_name"]] = float(r["fantasy_points_ppr"] or 0)
+            pts[normalize_name(r["player_display_name"])] = float(r["fantasy_points_ppr"] or 0)
     data = json.load(open(a.lineups))
     lineups = [l for l in (data if isinstance(data, list) else data.get("lineups", data)) if "slots" in l]
     scores, unmatched = [], 0
@@ -63,10 +67,12 @@ def score(a):
         for slot in l["slots"]:
             if slot["slot"] == "D":
                 continue
-            if slot["player_name"] in pts:
-                s += pts[slot["player_name"]]
+            # FanDuel says "Kyle Pitts Sr.", nflverse says "Kyle Pitts"
+            name = normalize_name(slot["player_name"])
+            if name in pts:
+                s += pts[name]
             else:
-                unmatched += 1  # did not play / name mismatch: counts as 0
+                unmatched += 1  # did not play / no stat line: counts as 0
         scores.append(s)
     scores.sort(reverse=True)
     print(f"lineups scored: {len(scores)}   unmatched player slots: {unmatched}")
