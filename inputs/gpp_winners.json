@@ -1132,5 +1132,86 @@
         "roster_slot": "DEF"
       }
     ]
+  },
+  {
+    "season": 2026,
+    "week": 15,
+    "contest": "unknown (1st place, $200,000 prize, cotman68)",
+    "prize_pool": "unknown",
+    "notes": "From the Week 15 lineup-scores screenshot. Total 211.7 (202.7 offense), salary $59,900. Salaries from the Week 15 salary file (slate 138000). One big game stack from CIN@CAR (45-20): Young + McMillan + Hubbard (FLEX) with Chase as the bring-back; everything else one player per game. Swing pieces: McMillan 34.6 (171 yds, 2 TD), Young 33.5 (340 yds, 4 TD), Hubbard 27.5 (2 TD), Corum 25.4, Sean Tucker 21.3 at $4,700 (2 TD, starting for Bucky Irving, Out). Pre-game model (cache through Saturday of Week 15): Young 18.9 proj/28.9 ceil (QB6), Corum 15.9/22.2 (RB5), Tucker 0.0 (zeroed: 0.0 median over his last five games as a backup), Chase 21.7/37.5 (WR3), McMillan 17.4/33.6 (WR7), Wallace 8.1/17.7 (WR30), Fannin 8.0/13.0 (TE5, Q-discounted), Hubbard 26.5/32.0 (RB1), ATL D 6.9/12.9 (DST13). Our 150-lineup pool (risk 8, stack-first, no live news) used them in 9/9/0/33/20/4/0/24/3 lineups; Young+McMillan in 7, plus Chase in 2, plus Hubbard in 3. No lineup held more than 3 of the 9. Best of 150 was 82% of the winner's offense (nflverse PPR), top-10 average 73%; the 10 entries picked from it scored 83-130. Fix after this week: a backup RB taking over for an Out lead back now gets 60% of the starter's median (Tucker: 15.6 after the +25% boost) and skips the salary shrink; that put Tucker in 23 of 150 and raised the top-10 average to 74% and the average lineup by 3.6 points, with Week 14 unchanged.",
+    "players": [
+      {
+        "name": "B. Young",
+        "team": "CAR",
+        "position": "QB",
+        "salary": 7400,
+        "points": 33.5,
+        "roster_slot": "QB"
+      },
+      {
+        "name": "B. Corum",
+        "team": "LAR",
+        "position": "RB",
+        "salary": 7800,
+        "points": 25.4,
+        "roster_slot": "RB"
+      },
+      {
+        "name": "S. Tucker",
+        "team": "TB",
+        "position": "RB",
+        "salary": 4700,
+        "points": 21.3,
+        "roster_slot": "RB"
+      },
+      {
+        "name": "J. Chase",
+        "team": "CIN",
+        "position": "WR",
+        "salary": 9200,
+        "points": 25.6,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "T. McMillan",
+        "team": "CAR",
+        "position": "WR",
+        "salary": 7400,
+        "points": 34.6,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "H. Wallace III",
+        "team": "ARI",
+        "position": "WR",
+        "salary": 5800,
+        "points": 16.9,
+        "roster_slot": "WR"
+      },
+      {
+        "name": "H. Fannin Jr.",
+        "team": "CLE",
+        "position": "TE",
+        "salary": 5700,
+        "points": 17.9,
+        "roster_slot": "TE"
+      },
+      {
+        "name": "C. Hubbard",
+        "team": "CAR",
+        "position": "RB",
+        "salary": 8600,
+        "points": 27.5,
+        "roster_slot": "FLEX"
+      },
+      {
+        "name": "ATL Falcons",
+        "team": "ATL",
+        "position": "DST",
+        "salary": 3300,
+        "points": 9.0,
+        "roster_slot": "DEF"
+      }
+    ]
   }
 ]
