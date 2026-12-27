@@ -382,6 +382,9 @@ class LineupBuilder:
             and (p.projection > 0 or p.force_included)
             and (
                 p.force_included
+                # a detected injury replacement's snap share is from his
+                # backup role, which is exactly what changed this week
+                or p.is_injury_replacement_qb
                 or p.position in (Position.DST, Position.K)
                 or p.recent_snap_pct is None
                 or p.recent_snap_pct >= MIN_RECENT_SNAP_PCT

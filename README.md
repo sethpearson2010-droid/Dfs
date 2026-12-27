@@ -1684,3 +1684,27 @@ excluding chalk.
 An earlier version of this backtest wrongly showed the excluded builds
 starving (1 to 64 lineups). That was a builder bug, fixed later: a stack plan
 that violated `--max-per-game` was re-proposed forever and stalled the batch.
+
+### Backup RBs taking over for an Out lead back (Week 15)
+
+Bucky Irving (TB) was Out in Week 15. Sean Tucker ($4,700) had a 0.0 median
+over his last five games as a backup, so he projected 0, the replacement
+boost (which only multiplies a projection above 0) did nothing, and the
+snap-share filter (under 25%) kept him out of every lineup. He scored 21.3
+and was in the winning lineup.
+
+Now, when a team's highest-paid RB is Out/IR, the next-highest-paid healthy
+RB is auto-detected the same way backup QBs are (`_detect_injury_replacement_rbs`):
+
+- his projection is lifted to at least 60% of the injured starter's recent
+  median (`RB_REPLACEMENT_SHARE_OF_STARTER`), then gets the usual +25% boost;
+- he skips the salary shrink in `_calibrate_projections`, because his
+  salary was set for his old role before the injury (spread floors still
+  apply);
+- he passes the snap-share filter, since his snap share is from the role
+  that just changed.
+
+He is not locked into lineups. Backtest: Week 15 Tucker went from 0 to 23 of
+150 lineups, top-10 average 147.3 -> 149.5 and average lineup 103.7 -> 107.3
+(best lineup unchanged); Week 14 (Woody Marks for David Montgomery) was
+identical before and after. 0.6 is a judgment call from one week.

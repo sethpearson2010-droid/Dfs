@@ -104,6 +104,14 @@ REGRESSION_TD_POINT_VALUE = 6.0
 # not a guarantee.
 FLYER_CEILING_BOOST = 0.30
 
+# A backup RB who takes over for an Out lead back gets at least this
+# share of the starter's recent median as his projection (before the
+# +25% boost) when his own numbers are lower. Week 15: Sean Tucker's own
+# median was 0 and the all-RB fallback is only about 3.7, but he
+# inherited Bucky Irving's (median ~20.8) job and scored 21.3. 0.6 is a
+# judgment call from one week, not a fitted value.
+RB_REPLACEMENT_SHARE_OF_STARTER = 0.6
+
 INJURY_REPLACEMENT_BOOST_BY_POSITION = {
     Position.RB: 0.25,
     Position.WR: 0.15,
@@ -243,6 +251,7 @@ class DfsPipeline:
             injury_replacement_qbs=auto_replacement_qbs,
         )
         self._tag_injury_replacement_qbs(player_values, salaries, auto_replacement_qbs)
+        self._lift_replacement_rbs(player_values, auto_replacement_qbs, value_calc)
 
         self._apply_manual_exclusions(player_values, exclude_players)
 
@@ -626,7 +635,48 @@ class DfsPipeline:
                 f"Auto-detected injury replacement: {backup.player_name} (QB, {team}) starting "
                 f"in place of {starter.player_name} ({starter.injury_status})"
             )
+        auto_included.extend(self._detect_injury_replacement_rbs(salaries))
         return auto_included
+
+    @staticmethod
+    def _detect_injury_replacement_rbs(salaries) -> list[str]:
+        """Same idea as the QB detection, for a lead RB marked Out/IR.
+
+        Week 15: Bucky Irving (TB, $7,700) was Out. Every Tampa backup
+        had a 0.0 median over his last five games, so none of them got
+        the replacement boost (it only multiplies a projection that is
+        already above 0) and Sean Tucker ($4,700) was never picked. He
+        scored 21.3 and was in the winning lineup. Listing the backup
+        here gives him the position-average fallback baseline when his
+        own median is 0, lets him past the snap-share filter, and then
+        the usual +25% boost applies. A backup who already projects
+        above 0 keeps his own projection, so this changes nothing for
+        him. Like the QB case it does not lock him into lineups.
+
+        Only fires when the injured RB is the team's highest-paid RB
+        (the Week 5 James Conner false positive: a 4th-string back on
+        IR frees up no volume)."""
+        by_team: dict[str, list] = defaultdict(list)
+        for entry in salaries:
+            if entry.position == Position.RB:
+                by_team[entry.team].append(entry)
+
+        found = []
+        for team, rbs in by_team.items():
+            rbs_sorted = sorted(rbs, key=lambda e: -e.salary)
+            starter = rbs_sorted[0]
+            if starter.injury_status.upper() not in OUT_INJURY_STATUSES:
+                continue
+            backups = [e for e in rbs_sorted[1:] if e.injury_status.upper() not in OUT_INJURY_STATUSES]
+            if not backups:
+                continue
+            backup = backups[0]
+            found.append(backup.player_name)
+            print(
+                f"Auto-detected injury replacement: {backup.player_name} (RB, {team}) taking over "
+                f"for {starter.player_name} ({starter.injury_status})"
+            )
+        return found
 
     def _tag_injury_replacement_qbs(self, player_values: list[PlayerValue], salaries, auto_replacement_qbs: list[str]) -> None:
         """Sets injury_replacement_for on each auto-detected backup QB
@@ -669,15 +719,55 @@ class DfsPipeline:
             up_median = statistics.median(max(0.0, pv.ceiling_projection - pv.projection) for pv in group)
             down_median = statistics.median(max(0.0, pv.projection - pv.floor_projection) for pv in group)
             for pv in group:
+                # A replacement RB's salary was set for his backup role
+                # before the injury, so the salary line is the wrong prior
+                # for him (Week 15: Sean Tucker, $4,700, 21.3 points). He
+                # skips the shrink but still gets the spread floors below.
+                keep_projection = pv.position == Position.RB and bool(pv.injury_replacement_for)
                 up = max(0.0, pv.ceiling_projection - pv.projection)
                 down = max(0.0, pv.projection - pv.floor_projection)
                 expected = my + slope * (pv.salary - mx)
                 new_projection = max(0.1, expected + PROJECTION_SHRINK_TO_SALARY * (pv.projection - expected))
+                if keep_projection:
+                    new_projection = pv.projection
                 up = max(up, MIN_SPREAD_FRACTION_OF_POSITION_MEDIAN * up_median)
                 down = max(down, MIN_SPREAD_FRACTION_OF_POSITION_MEDIAN * down_median)
                 pv.projection = round(new_projection, 2)
                 pv.ceiling_projection = round(new_projection + up, 2)
                 pv.floor_projection = round(max(0.0, new_projection - down), 2)
+
+    @staticmethod
+    def _lift_replacement_rbs(player_values: list[PlayerValue], replacements: list[str], value_calc) -> None:
+        """Raises a detected replacement RB's projection to at least
+        RB_REPLACEMENT_SHARE_OF_STARTER of the injured starter's recent
+        median, scaling floor and ceiling by the same ratio. The starter
+        is zeroed out as Out by now, so his median is read from the
+        value calculator's per-player averages. Runs before the
+        injury-replacement boost, which then adds its usual +25%."""
+        wanted = {normalize_name(n) for n in replacements}
+        rbs_by_team: dict[str, list[PlayerValue]] = defaultdict(list)
+        for pv in player_values:
+            if pv.position == Position.RB:
+                rbs_by_team[pv.team].append(pv)
+        for team, rbs in rbs_by_team.items():
+            starter = max(rbs, key=lambda p: p.salary)
+            for pv in rbs:
+                if normalize_name(pv.player_name) not in wanted or pv is starter:
+                    continue
+                canonical = value_calc._name_matcher.match(starter.player_name).canonical_name
+                starter_median = value_calc._recent_player_avg.get(canonical, 0.0) if canonical else 0.0
+                target = round(RB_REPLACEMENT_SHARE_OF_STARTER * starter_median, 2)
+                if target <= pv.projection:
+                    continue
+                ratio = target / pv.projection if pv.projection > 0 else 1.0
+                pv.projection = target
+                pv.floor_projection = round(pv.floor_projection * ratio, 2)
+                pv.ceiling_projection = round(max(pv.ceiling_projection * ratio, target), 2)
+                pv.value_score = round(target / pv.salary * 1000, 3) if pv.salary else 0.0
+                print(
+                    f"Replacement RB lift: {pv.player_name} -> {target} "
+                    f"({int(RB_REPLACEMENT_SHARE_OF_STARTER * 100)}% of {starter.player_name}'s median {starter_median})"
+                )
 
     def _apply_injury_replacement_boosts(self, player_values: list[PlayerValue]) -> None:
         """When a team's presumptive starter (highest-salaried player,
